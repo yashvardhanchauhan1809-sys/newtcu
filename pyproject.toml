@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medsupply"
+version = "1.1.0"
+description = "Predict medicine shortages, flag expiry waste and plan safe redistribution between healthcare facilities."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5", "mypy>=1.10", "coverage>=7.5", "playwright>=1.45"]
+
+[project.scripts]
+medsupply = "medsupply.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["medsupply*"]
+
+[tool.setuptools.package-data]
+medsupply = ["py.typed", "static/*", "static/js/*", "sample_data/*.csv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "D", "RUF"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["medsupply"]
+
+[tool.coverage.run]
+source = ["medsupply"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

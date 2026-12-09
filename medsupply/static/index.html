@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Predicts medicine stockouts, flags expiry waste and proposes safe redistribution between healthcare facilities. Uses simulated data.">
+    <title>MedSupply: medicine supply intelligence</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <p class="brand">Project MedSupply · Predict · Plan · Prevent</p>
+      <h1>Stop medicine stockouts <span>before they happen</span></h1>
+      <p class="lead">Forecasts shortages, finds spare stock and proposes safe transfers between facilities. Every transfer is a proposal that needs approval. All data is simulated.</p>
+      <nav aria-label="Dashboard sections">
+        <ul class="section-nav">
+          <li><a href="#forecast">Forecast</a></li>
+          <li><a href="#recommendations">Recommendations</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#inventory">Inventory and expiry</a></li>
+          <li><a href="#transfers">Transfers</a></li>
+          <li><a href="#procurement">Procurement</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <p id="status" class="status" role="status">Loading simulated data…</p>
+      <noscript><p class="card">This dashboard needs JavaScript to draw its charts and tables.</p></noscript>
+      <section aria-labelledby="kpi-title">
+        <h2 id="kpi-title" class="visually-hidden">Key indicators</h2>
+        <ul id="kpis" class="kpis"></ul>
+      </section>
+      <div class="split">
+        <section id="forecast" class="card" aria-labelledby="forecast-title">
+          <h2 id="forecast-title">Predictive stockout forecast</h2>
+          <div class="field">
+            <label for="medicine-select">Medicine</label>
+            <select id="medicine-select"></select>
+          </div>
+          <div id="chart" class="chart"></div>
+          <p id="chart-summary" class="muted" aria-live="polite"></p>
+          <details class="data-details">
+            <summary>Show the chart data as a table</summary>
+            <div id="chart-table" class="scroll" role="region" aria-label="Chart data" tabindex="0"></div>
+          </details>
+        </section>
+        <section id="recommendations" class="card" aria-labelledby="recommendations-title">
+          <h2 id="recommendations-title">AI recommendations</h2>
+          <p class="muted">In priority order. Each item says why the risk exists, who is affected and what to do.</p>
+          <ol id="recommendation-list" class="cards"></ol>
+        </section>
+      </div>
+      <section id="facilities" class="card" aria-labelledby="facilities-title">
+        <h2 id="facilities-title">Facility overview: days of cover</h2>
+        <div id="facility-grid" class="grid"></div>
+      </section>
+      <section id="inventory" class="card" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Inventory and expiry analysis</h2>
+        <div id="inventory-table" class="scroll" role="region" aria-label="Inventory table" tabindex="0"></div>
+        <div id="expiry-table" class="scroll" role="region" aria-label="Expiry table" tabindex="0"></div>
+      </section>
+      <section id="transfers" class="card" aria-labelledby="transfers-title">
+        <h2 id="transfers-title">Redistribution plan</h2>
+        <p class="muted">Proposals only. Authorised staff must approve each transfer before any stock moves.</p>
+        <div id="transfer-list" class="grid"></div>
+      </section>
+      <section id="procurement" class="card" aria-labelledby="procurement-title">
+        <h2 id="procurement-title">Procurement planning</h2>
+        <div id="procurement-table" class="scroll" role="region" aria-label="Purchase recommendations" tabindex="0"></div>
+      </section>
+      <section id="impact" class="card" aria-labelledby="impact-title">
+        <h2 id="impact-title">Expected impact</h2>
+        <ul id="impact-list" class="kpis"></ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="muted">Forecasts use damped Holt smoothing. Decisions come from an explainable rule engine. No patient data is used.</p>
+    </footer>
+  </body>
+</html>
