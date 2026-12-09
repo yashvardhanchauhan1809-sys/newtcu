@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from collections.abc import Iterable, Mapping
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -74,7 +75,19 @@ class DashboardServer(ThreadingHTTPServer):
         super().__init__(address, DashboardHandler)
         self.payload = payload
         self.assets = dict(assets)
-        self.allowed_hosts = LOOPBACK_HOSTS | frozenset(h.lower() for h in allowed_hosts)
+        env_hosts = {
+            h.strip().lower()
+            for h in (
+                os.environ.get("RENDER_EXTERNAL_HOSTNAME", ""),
+                *os.environ.get("ALLOWED_HOSTS", "").split(","),
+            )
+            if h.strip()
+        }
+        self.allowed_hosts = (
+            LOOPBACK_HOSTS
+            | frozenset(h.lower() for h in allowed_hosts)
+            | frozenset(env_hosts)
+        )
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
