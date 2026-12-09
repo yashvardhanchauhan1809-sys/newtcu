@@ -83,11 +83,7 @@ class DashboardServer(ThreadingHTTPServer):
             )
             if h.strip()
         }
-        self.allowed_hosts = (
-            LOOPBACK_HOSTS
-            | frozenset(h.lower() for h in allowed_hosts)
-            | frozenset(env_hosts)
-        )
+        self.allowed_hosts = LOOPBACK_HOSTS | frozenset(h.lower() for h in allowed_hosts) | env_hosts
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
